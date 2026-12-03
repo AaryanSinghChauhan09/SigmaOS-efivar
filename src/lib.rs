@@ -1,7 +1,7 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-efivar - UEFI Variable Access component
 // efivar-style UEFI variable read/write/list for SigmaOS,
-// inspired by Arch's efivar package.
+// SigmaOS-native component's efivar package.
 
 use std::collections::HashMap;
 use std::fmt;
