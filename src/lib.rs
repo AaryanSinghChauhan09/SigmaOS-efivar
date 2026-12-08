@@ -221,7 +221,7 @@ impl EfiStore {
         data: Vec<u8>,
     ) -> Result<(), EfiError> {
         // Check if existing variable is read-only
-        let vars = self.vars.lock().unwrap();
+        let vars = self.vars.lock().unwrap_or_else(|e| e.into_inner());
         let key = (name.to_string(), guid);
         if let Some(existing) = vars.get(&key) {
             if existing.is_readonly() {
@@ -241,7 +241,10 @@ impl EfiStore {
             data,
             timestamp_ms: now_ms(),
         };
-        self.vars.lock().unwrap().insert(key, var);
+        self.vars
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(key, var);
         Ok(())
     }
 
@@ -266,7 +269,7 @@ impl EfiStore {
 
     /// Delete a variable
     pub fn delete(&self, name: &str, guid: EfiGuid) -> Result<(), EfiError> {
-        let mut vars = self.vars.lock().unwrap();
+        let mut vars = self.vars.lock().unwrap_or_else(|e| e.into_inner());
         let key = (name.to_string(), guid);
         if let Some(var) = vars.get(&key) {
             if var.is_readonly() {
@@ -279,7 +282,12 @@ impl EfiStore {
 
     /// List all variables
     pub fn list(&self) -> Vec<EfiVariable> {
-        self.vars.lock().unwrap().values().cloned().collect()
+        self.vars
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .values()
+            .cloned()
+            .collect()
     }
 
     /// List variables for a GUID
