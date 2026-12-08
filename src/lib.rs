@@ -199,7 +199,10 @@ pub mod names {
     pub const MOK_XNEW: &str = "MokXNew";
 }
 
-/// EFI variable store (simulated NVRAM)
+/// In-memory EFI variable store implementing NVRAM semantics
+/// (read-only / append-only attribute enforcement, timestamps).
+/// For real hardware-backed storage use the `efivars` module, which
+/// reads and writes `/sys/firmware/efi/efivars`.
 pub struct EfiStore {
     /// Variables: (name, guid) -> variable
     vars: Mutex<HashMap<(String, EfiGuid), EfiVariable>>,
