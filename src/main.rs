@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! sigmaos-efivar — read/write UEFI variables via efivarfs.
 
 use efivar::efivars;

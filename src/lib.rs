@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-efivar - UEFI Variable Access component
 // efivar-style UEFI variable read/write/list for SigmaOS,
