@@ -255,7 +255,7 @@ impl EfiStore {
     pub fn get(&self, name: &str, guid: EfiGuid) -> Option<EfiVariable> {
         self.vars
             .lock()
-            .unwrap()
+            .unwrap_or_else(|e| e.into_inner())
             .get(&(name.to_string(), guid))
             .cloned()
     }
@@ -264,7 +264,7 @@ impl EfiStore {
     pub fn get_by_name(&self, name: &str) -> Option<EfiVariable> {
         self.vars
             .lock()
-            .unwrap()
+            .unwrap_or_else(|e| e.into_inner())
             .values()
             .find(|v| v.name == name)
             .cloned()
@@ -297,7 +297,7 @@ impl EfiStore {
     pub fn list_by_guid(&self, guid: EfiGuid) -> Vec<EfiVariable> {
         self.vars
             .lock()
-            .unwrap()
+            .unwrap_or_else(|e| e.into_inner())
             .values()
             .filter(|v| v.guid == guid)
             .cloned()
@@ -308,7 +308,7 @@ impl EfiStore {
     pub fn list_by_prefix(&self, prefix: &str) -> Vec<EfiVariable> {
         self.vars
             .lock()
-            .unwrap()
+            .unwrap_or_else(|e| e.into_inner())
             .values()
             .filter(|v| v.name.starts_with(prefix))
             .cloned()
