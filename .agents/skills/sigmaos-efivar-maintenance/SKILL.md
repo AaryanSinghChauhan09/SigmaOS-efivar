@@ -1,6 +1,6 @@
 ---
 name: sigmaos-efivar-maintenance
-description: Maintain SigmaOS-efivar (system): SigmaOS SigmaOS-efivar component
+description: "Maintain SigmaOS-efivar (system): SigmaOS SigmaOS-efivar component"
 ---
 
 # SigmaOS-efivar Maintenance & Parity Skill
