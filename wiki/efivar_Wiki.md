@@ -1,6 +1,6 @@
 # SigmaOS-efivar Component Wiki
 
-SigmaOS SigmaOS-efivar component
+sigmaos-efivar — read/write UEFI variables via efivarfs
 
 ## Component contract
 
