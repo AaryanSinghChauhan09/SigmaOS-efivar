@@ -4,7 +4,7 @@ sigmaos-efivar — read/write UEFI variables via efivarfs.
 
 ## Overview
 
-`SigmaOS-efivar` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-efivar` — sigmaos-efivar — read/write UEFI variables via efivarfs. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
