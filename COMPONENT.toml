@@ -7,7 +7,7 @@ description = "sigmaos-efivar — read/write UEFI variables via efivarfs"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["efivar", "sigmaos-efivar"]
 depends_on = []
 
 [maturity]
