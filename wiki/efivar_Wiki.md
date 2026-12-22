@@ -4,7 +4,7 @@ sigmaos-efivar — read/write UEFI variables via efivarfs
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `efivar`, `sigmaos-efivar`
 - **Maturity:** Implemented
 - **Language:** rust
 
