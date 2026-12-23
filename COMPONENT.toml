@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "sigmaos-efivar — read/write UEFI variables via efivarfs"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
