@@ -1,6 +1,6 @@
 # SigmaOS-efivar
 
-- **Description:** sigmaos-efivar — read/write UEFI variables via efivarfs
+- **Description:** Read/write UEFI variables via efivarfs
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 3 source file(s), ~903 non-empty LOC
 - **Tests:** `tests/` present
